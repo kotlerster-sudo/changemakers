@@ -12,7 +12,9 @@
 		var boot = frappe.boot || {};
 		var sidebars = boot.module_sidebars;
 		if (!sidebars || !frappe.router || !frappe.router.slug) return null; // not version 16
-		var sb = sidebars[boot.home_shell] || sidebars["Frappe Changemakers"];
+		// Our main menu first. The "home" menu Frappe works out can be the Framework one (Build)
+		// for users with few forms (seen for HR, RCC, creche coordinator, viewer, guest on 13-Dec).
+		var sb = sidebars["Frappe Changemakers"] || sidebars[boot.home_shell];
 		if (!sb || !sb.items) return null;
 		var item = sb.items.find(function (i) {
 			return i.type === "Link" && i.link_type === "Workspace" && i.link_to && !i.hidden;
