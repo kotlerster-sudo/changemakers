@@ -12,6 +12,10 @@ required_frappe_version = ">=15.0.0 <16.0.0"
 app_logo_url = "/files/foundation-logo.png"
 
 # Runs after every bench migrate — ensures WRP report roles survive module sync resets
+# Frappe 16 corrections applied from this app (see changemakers/v16_fixes.py). Remove both lines to switch them off.
+before_request = ["changemakers.v16_fixes.before_request"]
+before_job = ["changemakers.v16_fixes.before_job"]
+
 scheduler_events = {
     "daily": [
         "changemakers.scheduled_tasks.enrol_new_oap_eligibles",
