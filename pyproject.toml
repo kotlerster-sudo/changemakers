@@ -13,3 +13,7 @@ authors = [
 [tool.flit.module]
 name = "changemakers"
 # force update
+
+# Frappe Cloud uses this to pick a compatible Frappe version for the app
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0-dev,<17.0.0"
