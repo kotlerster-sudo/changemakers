@@ -82,6 +82,8 @@ app_include_js = [
     "/assets/changemakers/js/dpdp_export.js?v=1",
     # Cockpit arriving banner + sidebar countdown (28-Sep-2026, stops itself 12 h after Wed 30-Sep 09:30); remove this line to revert
     "/assets/changemakers/js/cockpit_arriving.js?v=3",
+    # Frappe 16: from the opening page (/desk, only a "Framework" icon) send users to their first MIS page (13-Dec-2026); remove this line to revert
+    "/assets/changemakers/js/v16_stay_in_mis.js?v=1",
 ]
 
 # APF Operational Programs sidebar theme — desk sidebar restyle (2026-06-25).

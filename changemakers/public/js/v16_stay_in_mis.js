@@ -1,0 +1,52 @@
+// Frappe 16: keep users inside the MIS menu (13-Dec-2026).
+// The opening page of version 16 (/desk, reached by the logo or the home button) shows only a
+// "Framework" icon because our app has no icon there. Users have no work on that page, so from
+// there we send each user to the first page of their own MIS menu (My Cockpit for most).
+// A System Manager who needs that page opens /desk#apps.
+// To switch off: remove this file's line from app_include_js in hooks.py.
+(function () {
+	if (window.__cm_stay_in_mis) return;
+	window.__cm_stay_in_mis = 1;
+
+	function first_mis_page() {
+		var boot = frappe.boot || {};
+		var sidebars = boot.module_sidebars;
+		if (!sidebars || !frappe.router || !frappe.router.slug) return null; // not version 16
+		var sb = sidebars[boot.home_shell] || sidebars["Frappe Changemakers"];
+		if (!sb || !sb.items) return null;
+		var item = sb.items.find(function (i) {
+			return i.type === "Link" && i.link_type === "Workspace" && i.link_to && !i.hidden;
+		});
+		if (!item) return null;
+		return [frappe.router.slug(sb.module || sb.name), frappe.router.slug(item.link_to)];
+	}
+
+	function on_opening_page() {
+		var path = location.pathname.replace(/\/+$/, "");
+		return path === "/desk" || path === "/desk/desktop";
+	}
+
+	function check() {
+		try {
+			if (!on_opening_page()) return;
+			if (location.hash === "#apps" && (frappe.user_roles || []).indexOf("System Manager") !== -1) return;
+			var target = first_mis_page();
+			if (target) frappe.set_route(target[0], target[1]);
+		} catch (e) {
+			// never stop the desk for this
+		}
+	}
+
+	function start() {
+		if (frappe.router && frappe.router.on) frappe.router.on("change", check);
+		check();
+		setTimeout(check, 800);
+	}
+
+	if (window.frappe && frappe.after_ajax && window.$) {
+		$(document).on("app_ready", start);
+		$(function () {
+			setTimeout(start, 300);
+		});
+	}
+})();
