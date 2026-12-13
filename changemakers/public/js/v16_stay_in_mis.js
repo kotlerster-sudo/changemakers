@@ -30,11 +30,21 @@
 			take(i);
 			(i.nested_items || []).forEach(take);
 		});
-		// Landing page: Foundation team -> Chennai Janadhikara; all other users -> My Cockpit.
-		// A user who does not have that page in the menu gets the first page of the menu.
+		// Landing page (Mathew, 13-Dec-2026):
+		//   Foundation team -> Chennai Janadhikara
+		//   all other users -> My Cockpit; a user without My Cockpit (HR, viewer, partner head)
+		//   -> Chennai Janadhikara; a user without that too (homeless programme staff) -> the
+		//   first page of the menu, which is the homeless programme page.
+		function page(names) {
+			for (var n = 0; n < names.length; n++) {
+				for (var k = 0; k < pages.length; k++) if (pages[k].link_to === names[n]) return pages[k];
+			}
+			return null;
+		}
+		var janadhikara = ["Chennai Janadhikara", "Janadhikara"];
 		var user = ((frappe.session && frappe.session.user) || "").toLowerCase();
-		var wanted = /@azimpremjifoundation\.org$/.test(user) ? "Chennai Janadhikara" : "My Cockpit";
-		var item = pages.filter(function (i) { return i.link_to === wanted; })[0] || pages[0];
+		var foundation = /@azimpremjifoundation\.org$/.test(user);
+		var item = (foundation ? page(janadhikara) : page(["My Cockpit"]) || page(janadhikara)) || pages[0];
 		if (!item) return null;
 		return [frappe.router.slug(sb.module || sb.name), frappe.router.slug(item.link_to)];
 	}
