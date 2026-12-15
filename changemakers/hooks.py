@@ -85,7 +85,7 @@ app_include_js = [
     # Frappe 16: from the opening page (/desk, only a "Framework" icon) send users to their first MIS page (13-Dec-2026); remove this line to revert
     "/assets/changemakers/js/v16_stay_in_mis.js?v=4",
     # Frappe 16: drop the empty value that version 15 left in saved list filters (14-Dec-2026); remove this line to revert
-    "/assets/changemakers/js/v16_saved_filters.js?v=1",
+    "/assets/changemakers/js/v16_saved_filters.js?v=2",
 ]
 
 # APF Operational Programs sidebar theme — desk sidebar restyle (2026-06-25).
